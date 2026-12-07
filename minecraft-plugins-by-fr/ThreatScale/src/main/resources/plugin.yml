@@ -1,0 +1,27 @@
+name: ThreatScale
+version: '${project.version}'
+main: dev.frprogramity.threatscale.ThreatScalePlugin
+api-version: '1.21'
+author: Cristopher Pinales (FR)
+description: Dificultad adaptativa por jugador. by FR - FRPROGRAMITY
+
+commands:
+  amenaza:
+    description: Muestra tu nivel de amenaza y su desglose.
+    usage: /amenaza [ver|barra|reset|reload]
+    aliases: [threat]
+    permission: threatscale.use
+
+permissions:
+  threatscale.use:
+    description: Ver tu propia amenaza y activar la barra.
+    default: true
+  threatscale.view.others:
+    description: Ver la amenaza de otros jugadores.
+    default: op
+  threatscale.exempt:
+    description: Los mobs cerca de este jugador nunca se escalan.
+    default: false
+  threatscale.admin:
+    description: Reiniciar amenaza y recargar la configuración.
+    default: op

@@ -1,0 +1,69 @@
+# ─────────────────────────────────────────────
+#  ThreatScale · by FR · FRPROGRAMITY
+#  Amenaza (0-100) = equipo del jugador + puntaje de combate reciente.
+#  Los mobs hostiles que aparecen cerca escalan según el nivel del jugador más cercano.
+# ─────────────────────────────────────────────
+
+threat:
+  weights:
+    armor-point: 1.2       # por cada punto de armadura (máx. 30 en vanilla)
+    enchant-level: 0.5     # por cada nivel de encantamiento en armadura + mano
+    kill-hostile: 1.5      # por cada mob hostil matado
+    kill-player: 4.0       # por cada jugador matado
+    death: -12.0           # al morir baja la amenaza
+  max-combat-score: 35     # tope del puntaje de combate
+  decay-per-minute: 1.0    # el puntaje de combate baja solo con el tiempo
+  scan-radius: 48          # bloques para buscar al jugador más cercano a un spawn
+  affected-spawn-reasons: [NATURAL, REINFORCEMENTS, PATROL, VILLAGE_INVASION]
+  disabled-worlds: []
+  bossbar-default: true
+
+# Rangos: min-threat define desde qué amenaza aplica cada uno.
+# health / damage / speed son multiplicadores sobre el valor base del mob. xp multiplica la experiencia que suelta.
+tiers:
+  calma:
+    display: "<green>Calma"
+    min-threat: 0
+    health: 1.0
+    damage: 1.0
+    speed: 1.0
+    xp: 1.0
+    bar-color: GREEN
+  alerta:
+    display: "<yellow>Alerta"
+    min-threat: 25
+    health: 1.25
+    damage: 1.15
+    speed: 1.04
+    xp: 1.3
+    bar-color: YELLOW
+  peligro:
+    display: "<red>Peligro"
+    min-threat: 50
+    health: 1.6
+    damage: 1.35
+    speed: 1.08
+    xp: 1.75
+    bar-color: RED
+  pesadilla:
+    display: "<gradient:#8e2de2:#ff0080><b>Pesadilla</b></gradient>"
+    min-threat: 80
+    health: 2.2
+    damage: 1.7
+    speed: 1.14
+    xp: 2.5
+    bar-color: PURPLE
+    glowing: true          # los mobs de este rango brillan para que el jugador los vea venir
+
+messages:
+  prefix: "<gradient:#ff416c:#ff4b2b><b>Amenaza</b></gradient> <dark_gray>»</dark_gray> "
+  bossbar: "<tier> <dark_gray>|</dark_gray> <gray>Amenaza <white><value></white>/100"
+  breakdown: "<gray>Jugador: <white><player><newline><gray>Equipo: <white><gear></white>  <gray>Combate: <white><combat><newline><gray>Total: <white><total>/100</white>  <gray>Rango: <tier>"
+  player-not-found: "<red>Ese jugador no está conectado."
+  no-permission: "<red>No tienes permiso para eso."
+  players-only: "<red>Solo los jugadores pueden usar este comando."
+  bar-on: "<green>Barra de amenaza activada."
+  bar-off: "<gray>Barra de amenaza desactivada."
+  reset: "<green>Amenaza de <white><player></white> reiniciada."
+  reloaded: "<green>Configuración recargada."
+  help: "<gold>Comandos:<newline><white>/amenaza</white> <gray>tu desglose<newline><white>/amenaza ver <jugador></white><newline><white>/amenaza barra</white> <gray>mostrar/ocultar la barra<newline><white>/amenaza reset <jugador></white> · <white>/amenaza reload</white>"

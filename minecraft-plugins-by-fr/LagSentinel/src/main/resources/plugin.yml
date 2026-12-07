@@ -1,0 +1,30 @@
+name: LagSentinel
+version: '${project.version}'
+main: dev.frprogramity.lagsentinel.LagSentinelPlugin
+api-version: '1.21'
+author: Cristopher Pinales (FR)
+description: Monitor de lag con escáner de chunks y alertas a Discord. by FR - FRPROGRAMITY
+
+commands:
+  sentinel:
+    description: Estado del servidor y escáner de chunks pesados.
+    usage: /sentinel [estado|escanear|top|tp|historial|reload]
+    aliases: [lagsentinel, ls]
+    permission: lagsentinel.use
+
+permissions:
+  lagsentinel.use:
+    description: Ver el estado (TPS/MSPT) del servidor.
+    default: op
+  lagsentinel.scan:
+    description: Lanzar escaneos y ver resultados e historial.
+    default: op
+  lagsentinel.tp:
+    description: Teletransportarse a un chunk pesado.
+    default: op
+  lagsentinel.alerts:
+    description: Recibir alertas de lag en el chat.
+    default: op
+  lagsentinel.admin:
+    description: Recargar la configuración.
+    default: op

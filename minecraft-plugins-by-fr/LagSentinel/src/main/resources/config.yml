@@ -1,0 +1,49 @@
+# ─────────────────────────────────────────────
+#  LagSentinel · by FR · FRPROGRAMITY
+# ─────────────────────────────────────────────
+
+monitor:
+  check-interval-seconds: 5
+  # MSPT = milisegundos por tick. 50 = el servidor ya no llega a 20 TPS.
+  mspt-warning: 45.0
+  # Cuántas mediciones seguidas por encima del límite antes de alertar (evita falsas alarmas)
+  consecutive-checks: 3
+  alert-cooldown-minutes: 10
+
+scan:
+  # Chunks analizados por tick. El escaneo se reparte en varios ticks para no causar el lag que busca.
+  chunks-per-tick: 40
+  top-results: 10
+  entity-weight: 1.0
+  tile-weight: 2.0          # tolvas, hornos, cofres, etc. pesan más
+  auto-scan-on-alert: true
+
+discord:
+  enabled: false
+  # Pega aquí tu webhook SOLO en el servidor. Nunca lo subas a GitHub:
+  # cualquiera con esta URL puede escribir en tu canal.
+  webhook-url: ""
+  mention: ""               # ej. "<@&ID_DEL_ROL>" para mencionar al staff
+
+storage:
+  keep-days: 14             # días que se guarda el historial de incidentes
+
+messages:
+  prefix: "<gradient:#00c6ff:#0072ff><b>Sentinel</b></gradient> <dark_gray>»</dark_gray> "
+  status: "<gray>TPS: <tps> <dark_gray>|</dark_gray> <gray>MSPT: <white><mspt></white><newline><gray>Chunks cargados: <white><chunks></white> <dark_gray>|</dark_gray> <gray>Entidades: <white><entities></white> <dark_gray>|</dark_gray> <gray>Jugadores: <white><players>"
+  alert: "<red><b>¡Lag detectado!</b></red> <gray>MSPT <white><mspt></white>, TPS <white><tps></white>."
+  scan-started: "<gray>Escaneando <white><chunks></white> chunks por lotes..."
+  scan-running: "<yellow>Ya hay un escaneo en curso."
+  scan-header: "<gold>Chunks más pesados</gold> <gray>(<scanned> chunks en <took> ms):"
+  scan-line: "<white>#<rank></white> <gray><location></gray> <dark_gray>·</dark_gray> <white><entities></white> <gray>entidades,</gray> <white><tiles></white> <gray>tiles</gray> <dark_gray>(<dominant>)</dark_gray>"
+  no-report: "<gray>Aún no hay escaneos. Usa <white>/sentinel escanear</white>."
+  invalid-rank: "<red>Número inválido. Mira la lista con <white>/sentinel top</white>."
+  teleported: "<green>Teletransportado al chunk #<rank>."
+  history-header: "<gold>Últimos incidentes:"
+  history-line: "<gray><date></gray> <dark_gray>·</dark_gray> <white><mspt></white> <gray>MSPT ·</gray> <white><hotspot>"
+  history-empty: "<gray>Sin incidentes registrados."
+  no-permission: "<red>No tienes permiso para eso."
+  players-only: "<red>Solo los jugadores pueden usar este comando."
+  error: "<red>Ocurrió un error, revisa la consola."
+  reloaded: "<green>Configuración recargada."
+  help: "<gold>Comandos:<newline><white>/sentinel estado</white><newline><white>/sentinel escanear</white> · <white>/sentinel top</white> · <white>/sentinel tp <n></white><newline><white>/sentinel historial</white> · <white>/sentinel reload</white>"

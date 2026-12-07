@@ -1,0 +1,67 @@
+# ─────────────────────────────────────────────
+#  TradePacts · by FR · FRPROGRAMITY
+# ─────────────────────────────────────────────
+
+storage:
+  # sqlite (archivo local, sin configurar nada) o mysql
+  type: sqlite
+  mysql:
+    # Valores de ejemplo. Pon los datos de TU servidor solo en el servidor,
+    # nunca en el repositorio de GitHub.
+    host: "localhost"
+    port: 3306
+    database: "tradepacts"
+    username: "CAMBIAR_USUARIO"
+    password: "CAMBIAR_CONTRASENA"
+    use-ssl: false
+    pool-size: 4
+
+pacts:
+  max-open-per-player: 5
+  # 2304 = un inventario completo de 36 stacks de 64
+  max-request-amount: 2304
+  expire-hours: 48
+  expire-check-minutes: 5
+  # Objetos que no se pueden ofrecer ni pedir
+  blacklist:
+    - BEDROCK
+    - BARRIER
+    - COMMAND_BLOCK
+    - STRUCTURE_VOID
+
+messages:
+  prefix: "<gradient:#f7b733:#fc4a1a><b>Pactos</b></gradient> <dark_gray>»</dark_gray> "
+  players-only: "<red>Solo los jugadores pueden usar este comando."
+  not-ready: "<yellow>El sistema de pactos se está iniciando, intenta en unos segundos."
+  busy: "<yellow>Espera, tu operación anterior aún se está procesando."
+  error: "<red>Ocurrió un error. Tus objetos están a salvo; avisa a un admin."
+  no-item-in-hand: "<red>Sostén en la mano el objeto que quieres ofrecer."
+  invalid-material: "<red>Ese material no existe o no es un objeto."
+  invalid-number: "<red>Eso no es un número válido."
+  invalid-amount: "<red>La cantidad debe estar entre 1 y <max>."
+  blacklisted: "<red>Ese objeto no se puede comerciar con pactos."
+  limit-reached: "<red>Ya tienes <limit> pactos abiertos. Cancela alguno primero."
+  created: "<green>Pacto <white>#<id></white> creado: pides <white><amount>x <material></white>."
+  own-pact: "<red>No puedes cumplir tu propio pacto."
+  missing-items: "<red>Necesitas <white><amount>x <material></white> (sin encantamientos ni nombres)."
+  already-taken: "<yellow>Otro jugador cumplió ese pacto primero. Te devolvimos tus objetos."
+  fulfilled: "<green>¡Cumpliste el pacto <white>#<id></white>! Recibiste la recompensa."
+  your-pact-fulfilled: "<green><player> cumplió tu pacto <white>#<id></white>. Usa <white>/pacto reclamar</white>."
+  cancelled: "<green>Pacto #<id> cancelado. Tu objeto está en <white>/pacto reclamar</white>."
+  cancel-failed: "<red>No encontré un pacto abierto tuyo con ese ID."
+  inventory-full: "<red>Libera espacio en tu inventario primero."
+  mail-empty: "<gray>No tienes objetos pendientes."
+  mail-claimed: "<green>Recibiste <white><count></white> objeto(s)."
+  mail-pending: "<gold>Tienes <white><count></white> objeto(s) esperándote: <white>/pacto reclamar</white>"
+  help: "<gold>Comandos:<newline><white>/pacto</white> <gray>abre el tablón de pactos<newline><white>/pacto crear <material> <cantidad></white> <gray>ofrece lo que tienes en la mano<newline><white>/pacto reclamar</white> <gray>recoge pagos y devoluciones<newline><white>/pacto cancelar <id></white> <gray>cancela un pacto tuyo"
+
+gui:
+  title: "<dark_gray>Pactos abiertos · página <page>"
+  previous: "<yellow>« Página anterior"
+  next: "<yellow>Página siguiente »"
+  info: "<gold>Click en un pacto para cumplirlo"
+  lore-request: "<gray>Pide: <white><amount>x <material>"
+  lore-owner: "<gray>Ofrece: <white><owner>"
+  lore-expires: "<gray>Expira en: <white><time>"
+  lore-click: "<green>▶ Click para cumplir"
+  lore-id: "<dark_gray>Pacto #<id>"

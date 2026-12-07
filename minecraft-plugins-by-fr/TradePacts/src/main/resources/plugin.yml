@@ -1,0 +1,26 @@
+name: TradePacts
+version: '${project.version}'
+main: dev.frprogramity.tradepacts.TradePactsPlugin
+api-version: '1.21'
+author: Cristopher Pinales (FR)
+description: Pactos de comercio entre jugadores con depósito seguro. by FR - FRPROGRAMITY
+libraries:
+  - com.zaxxer:HikariCP:6.2.1
+
+commands:
+  pacto:
+    description: Crea, busca y cumple pactos de comercio.
+    usage: /pacto [crear|lista|reclamar|cancelar]
+    aliases: [pactos, tradepact]
+    permission: tradepacts.use
+
+permissions:
+  tradepacts.use:
+    description: Usar los pactos de comercio.
+    default: true
+  tradepacts.limit.bypass:
+    description: Ignorar el límite de pactos abiertos.
+    default: op
+  tradepacts.admin:
+    description: Cancelar pactos de cualquier jugador.
+    default: op
