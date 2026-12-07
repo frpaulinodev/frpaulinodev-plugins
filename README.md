@@ -1,16 +1,23 @@
-## Hi there 👋
+# Hola, soy [frpaulinodev] minecrafr [hatpaulinodev] 👋
+### Minecraft Plugin & Network Developer
 
-<!--
-**frpaulinodev/frpaulinodev** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
+Desarrollador especializado en sistemas personalizados, optimización de rendimiento y arquitectura escalable para servidores de Minecraft Java y Networks.
 
-Here are some ideas to get you started:
+---
 
-- 🔭 I’m currently working on ...
-- 🌱 I’m currently learning ...
-- 👯 I’m looking to collaborate on ...
-- 🤔 I’m looking for help with ...
-- 💬 Ask me about ...
-- 📫 How to reach me: ...
-- 😄 Pronouns: ...
-- ⚡ Fun fact: ...
--->
+### 🛠️ Stack Tecnológico
+* **Lenguajes:** Java (8 - 21), Kotlin, SQL
+* **APIs y Proxies:** Paper, Purpur, Spigot, Velocity, BungeeCord
+* **Bases de Datos y Caché:** MySQL / MariaDB (HikariCP), SQLite, Redis
+* **Herramientas y Librerías:** Maven, Gradle, Git, PacketEvents, ProtocolLib, PlaceholderAPI, Vault, LuckPerms
+
+---
+
+### 🚀 Proyectos Destacados
+* **[Nombre de tu Plugin 1]:** Descripción corta de lo que hace (ej. Sistema de clanes con MySQL asíncrono y soporte multi-servidor con Redis).
+* **[Nombre de tu Plugin 2]:** Descripción corta (ej. Minijuego PvP / Sistema de menús interactivos y recompensas).
+
+---
+
+### 📫 Contacto
+* **Discord:** `hat_io`
